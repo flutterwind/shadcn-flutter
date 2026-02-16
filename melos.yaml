@@ -1,0 +1,11 @@
+name: shadcn_flutter_workspace
+
+packages:
+  - packages/**
+  - examples/**
+
+scripts:
+  analyze:
+    run: melos exec -- "dart analyze ."
+  test:
+    run: melos exec -- "dart test"
