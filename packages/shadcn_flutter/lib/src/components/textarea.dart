@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutterwind_core/flutterwind.dart';
 import 'package:shadcn_flutter/src/flutterwind_requirement.dart';
 import 'package:shadcn_flutter/src/plugin/install.dart';
+import 'package:shadcn_flutter/src/theme/shadcn_theme.dart';
 
 class ShadcnTextarea extends StatefulWidget {
   final TextEditingController? controller;
@@ -65,13 +66,15 @@ class _ShadcnTextareaState extends State<ShadcnTextarea> {
     installShadcnFlutter();
 
     final baseClasses = mergeClasses([
-      'flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs outline-none md:text-sm',
-      'placeholder:text-muted-foreground',
+      'flex min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base text-foreground shadow-xs outline-none md:text-sm',
       'disabled:cursor-not-allowed disabled:opacity-50',
       'focus-visible:ring-ring/20 focus-visible:ring-[3px]',
       'dark:bg-input/30',
       widget.className,
     ]);
+
+    // Resolve hint style color from the theme
+    final theme = ShadcnTheme.of(context);
 
     Widget textarea = TextField(
       controller: widget.controller,
@@ -81,8 +84,10 @@ class _ShadcnTextareaState extends State<ShadcnTextarea> {
       readOnly: widget.readOnly,
       minLines: widget.minLines,
       maxLines: widget.maxLines,
+      cursorColor: theme.primary,
       decoration: InputDecoration(
         hintText: widget.hintText,
+        hintStyle: TextStyle(color: theme.mutedForeground),
         // Remove ALL Material borders - FlutterWind handles this via className wrapper
         border: InputBorder.none,
         enabledBorder: InputBorder.none,

@@ -32,6 +32,8 @@ dependencies:
     sdk: flutter
   shadcn_flutter:
     path: ../../packages/shadcn_flutter
+  flutterwind_core:
+    path: ../../../flutterwind
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.

@@ -1,3 +1,4 @@
+export 'src/components/accordion.dart';
 export 'src/components/badge.dart';
 export 'src/components/button.dart';
 export 'src/components/button_group.dart';

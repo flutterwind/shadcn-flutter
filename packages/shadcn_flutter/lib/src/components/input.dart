@@ -3,6 +3,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutterwind_core/flutterwind.dart';
 import 'package:shadcn_flutter/src/flutterwind_requirement.dart';
 import 'package:shadcn_flutter/src/plugin/install.dart';
+import 'package:shadcn_flutter/src/theme/shadcn_theme.dart';
 
 class ShadcnInput extends StatefulWidget {
   final TextEditingController? controller;
@@ -134,11 +135,8 @@ class _ShadcnInputState extends State<ShadcnInput> {
     final baseClasses = mergeClasses([
       'h-9 w-full min-w-0',
       'rounded-md border border-input bg-transparent',
-      'px-3 py-1 text-base shadow-xs',
-      'placeholder:text-muted-foreground',
-      'file:text-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium',
-      'selection:bg-primary selection:text-primary-foreground',
-      'aria-invalid:border-destructive',
+      'px-3 py-1 text-base text-foreground',
+      'shadow-xs',
       'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
       'dark:bg-input/30',
       'md:text-sm',
@@ -149,6 +147,9 @@ class _ShadcnInputState extends State<ShadcnInput> {
 
     final keyboardType = _getKeyboardTypeFromType(widget.type);
     final obscureText = widget.type == 'password';
+
+    // Resolve hint style color from the theme
+    final theme = ShadcnTheme.of(context);
 
     return TextField(
       controller: widget.controller,
@@ -162,8 +163,10 @@ class _ShadcnInputState extends State<ShadcnInput> {
       obscureText: obscureText,
       maxLines: obscureText ? 1 : widget.maxLines,
       minLines: widget.minLines,
+      cursorColor: theme.primary,
       decoration: InputDecoration(
         hintText: widget.hintText,
+        hintStyle: TextStyle(color: theme.mutedForeground),
         border: InputBorder.none,
         enabledBorder: InputBorder.none,
         focusedBorder: InputBorder.none,

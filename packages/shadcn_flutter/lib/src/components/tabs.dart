@@ -50,8 +50,7 @@ class ShadcnTabs extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 80, maxHeight: 320),
+          Expanded(
             child: TabBarView(children: tabs.map((tab) => tab.child).toList()),
           ),
         ],
